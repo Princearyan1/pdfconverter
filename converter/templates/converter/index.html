@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Resume → Profile PPT</title>
+    <link rel="stylesheet" href="/static/converter/styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <main class="container">
+      <section class="card hero">
+        <div class="hero-left">
+          <h1 class="title">Convert your Resume into a Profile PPT</h1>
+          <p class="subtitle">
+            Upload your <b>PDF</b> or <b>DOCX</b> resume. We’ll generate a <b>.pptx</b> you can open in PowerPoint.
+          </p>
+
+          <div class="info-row">
+            <div class="pill">✅ Instant download</div>
+            <div class="pill">📄 PDF / DOCX only</div>
+            <div class="pill">📌 Auto-created slides</div>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <form id="uploadForm" class="upload-box">
+            <label class="label">Upload your resume (PDF only)</label>
+
+            <div id="dropZone" class="dropzone" tabindex="0" role="button" aria-label="Drag and drop resume here">
+              <div class="dropzone-inner">
+                <div class="dropzone-title">Drag & drop your PDF here</div>
+                <div class="dropzone-sub">or use the Browse button</div>
+              </div>
+
+              <div class="file-row">
+                <input
+                  id="resumeInput"
+                  name="resume"
+                  type="file"
+                  accept=".pdf,application/pdf"
+                  required
+                  hidden
+                />
+                <button type="button" id="pickBtn" class="btn btn-secondary">Browse</button>
+              </div>
+            </div>
+
+            <div id="fileMeta" class="file-meta">No file selected</div>
+
+            <div class="actions">
+              <button type="button" id="downloadBtn" class="btn btn-primary" disabled>
+                Download PPT
+              </button>
+
+              <button type="button" id="tryAgainBtn" class="btn btn-secondary" disabled>
+                Try again
+              </button>
+            </div>
+
+            <div id="status" class="status" role="status" aria-live="polite">
+              <div class="status-title">Status</div>
+              <div class="status-text">Upload a file to start.</div>
+            </div>
+
+            <div id="error" class="error" style="display:none;"></div>
+
+
+            <div class="small-note">
+              By downloading, your browser will save the PPT to your <b>Downloads</b> folder.
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="card steps">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps-list">
+          <li><span class="step-badge">1</span> Upload your resume (PDF/DOCX).</li>
+          <li><span class="step-badge">2</span> We extract content and generate slides.</li>
+          <li><span class="step-badge">3</span> Download your new <b>profile.pptx</b>.</li>
+        </ol>
+      </section>
+
+      <footer class="footer">
+        <span>Resume Converter • Django + Python-PPTX</span>
+      </footer>
+    </main>
+
+    <script src="/static/converter/app.js"></script>
+  </body>
+</html>
